@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="api-base" content="">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Área reservada da secretaria do Colégio Mandumbo: gestão de matrículas online e mensagens.">
+  <title>Área da Secretaria · Colégio Mandumbo</title>
+  <link rel="icon" href="assets/img/logo-facebook.jpg" type="image/jpeg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Inter:wght@300..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/formularios.css">
+</head>
+<body>
+  <main>
+  <section class="admin-login" data-login>
+    <div class="admin-login__cartao">
+      <div class="admin-login__marca">
+        <img src="assets/img/logo-facebook.jpg" alt="" width="38" height="38">
+        <div>
+          <strong>Colégio Mandumbo</strong>
+          <span>Área da secretaria</span>
+        </div>
+      </div>
+      <h1>Acesso reservado</h1>
+      <p>Introduza a palavra-passe da secretaria para gerir matrículas e mensagens.</p>
+      <div class="alerta alerta--erro" data-alerta-login role="alert" aria-live="polite"></div>
+      <form id="form-login" novalidate>
+        <div class="campo">
+          <label for="user">Utilizador</label>
+          <input id="user" name="user" type="text" autocomplete="username" required maxlength="120" placeholder="Número ou nome">
+          <span class="campo__erro">Indique o utilizador.</span>
+        </div>
+        <div class="campo">
+          <label for="password">Palavra-passe</label>
+          <input id="password" name="password" type="password" autocomplete="current-password" required maxlength="200" placeholder="••••••••">
+          <span class="campo__erro">Indique a palavra-passe.</span>
+        </div>
+        <button class="btn btn--dark btn--bloco" type="submit">Entrar no painel
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="m10 17 5-5-5-5M15 12H2"/></svg>
+        </button>
+      </form>
+      <div class="admin-login__rodape">
+        <a href="index.html">← Voltar ao site do colégio</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="admin" data-painel-admin hidden>
+    <header class="admin__topo">
+      <a class="admin__marca" href="index.html">
+        <img src="assets/img/logo-facebook.jpg" alt="" width="30" height="30">
+        <strong>Colégio Mandumbo</strong>
+        <span>Secretaria</span>
+      </a>
+      <div class="admin__acoes">
+        <a class="btn btn--ghost" href="index.html">Ver site</a>
+        <button class="btn btn--dark" type="button" data-sair>Sair
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5M21 12H9"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="admin__conteudo">
+      <div class="admin__cabecalho">
+        <div>
+          <h1>Painel da secretaria</h1>
+          <p>Pedidos de matrícula e mensagens recebidas pelo site.</p>
+        </div>
+        <div class="admin__botoes">
+          <button class="btn btn--ghost" type="button" data-backup>Backup
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
+          </button>
+          <button class="btn btn--gold" type="button" data-exportar>Exportar CSV
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5M12 15V3"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="estatisticas">
+        <div class="estatistica estatistica--dourada"><span>Total de pedidos</span><strong data-stat="total">0</strong></div>
+        <div class="estatistica"><span>Recebidos hoje</span><strong data-stat="hoje">0</strong></div>
+        <div class="estatistica"><span>Em análise</span><strong data-stat="em_analise">0</strong></div>
+        <div class="estatistica"><span>Mensagens novas</span><strong data-stat="mensagens">0</strong></div>
+      </div>
+
+      <div class="admin__separadores">
+        <div class="separadores" role="tablist" aria-label="Conteúdo do painel">
+          <button class="separador" type="button" role="tab" aria-selected="true" data-aba="matriculas">Matrículas</button>
+          <button class="separador" type="button" role="tab" aria-selected="false" data-aba="mensagens">Mensagens</button>
+        </div>
+      </div>
+
+      <section data-conteudo-aba="matriculas">
+        <form class="filtros" data-form-filtros>
+          <input type="search" name="q" placeholder="Pesquisar nome, protocolo ou telefone…" aria-label="Pesquisar matrículas">
+          <select name="estado" aria-label="Filtrar por estado" data-filtro-estado>
+            <option value="">Todos os estados</option>
+          </select>
+          <button class="btn btn--dark" type="submit">Filtrar</button>
+        </form>
+        <div class="tabela-caixa">
+          <table class="tabela">
+            <thead>
+              <tr>
+                <th scope="col">Protocolo</th>
+                <th scope="col">Aluno</th>
+                <th scope="col">Encarregado</th>
+                <th scope="col">Estado</th>
+                <th scope="col">Data</th>
+                <th scope="col"><span class="sr-only">Ações</span></th>
+              </tr>
+            </thead>
+            <tbody data-tabela></tbody>
+          </table>
+          <div class="vazio" data-vazio hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/></svg>
+            <span>Sem pedidos de matrícula para mostrar.</span>
+          </div>
+        </div>
+      </section>
+
+      <section data-conteudo-aba="mensagens" hidden>
+        <div class="mensagens" data-mensagens></div>
+        <div class="vazio" data-vazio-mensagens hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.9 8.9 0 0 1-3.8-.9L3 21l2-4.9A8.4 8.4 0 0 1 12 3a8.4 8.4 0 0 1 9 8.5Z"/></svg>
+          <span>Sem mensagens de contacto.</span>
+        </div>
+      </section>
+    </div>
+  </div>
+  </main>
+
+  <div class="modal" data-modal hidden>
+    <div class="modal__painel" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+      <button class="modal__fechar" type="button" data-fechar-modal aria-label="Fechar janela">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+      <h2 id="modal-titulo" data-modal-titulo>Pedido de matrícula</h2>
+      <p class="modal__subtitulo" data-modal-protocolo></p>
+      <div data-modal-corpo></div>
+      <div class="detalhe-secao">
+        <h3>Documentos anexados</h3>
+        <div class="documentos-lista" data-modal-documentos></div>
+      </div>
+      <div class="modal__acoes">
+        <select data-modal-estado aria-label="Alterar estado da matrícula"></select>
+        <button class="btn btn--dark" type="button" data-guardar-estado>Guardar estado</button>
+        <button class="btn btn--ghost" type="button" data-fechar-modal2>Fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" data-toast role="status" aria-live="polite"></div>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/admin.js"></script>
+</body>
+</html>

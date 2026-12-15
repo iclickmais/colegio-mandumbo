@@ -1,0 +1,15 @@
+# Segredos e dados locais
+.env
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.DS_Store
+data/
+*.db
+*.sqlite3
+
+# Artefactos de testes e cobertura
+htmlcov/
+.coverage
+backups/
